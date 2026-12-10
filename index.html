@@ -1,0 +1,554 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shtatë muaj me ty</title>
+<meta name="claude:search" content="Faqe surprizë romantike për përvjetor muajsh, në shqip. Ka një natë me yje dhe zemra që notojnë, muzikë në sfond, numërues live nga 11 maji, një letër që shkruhet vetë, një makinë që vozit dhe një zemër që rritet kur e mban shtypur. Si kartolinë dixhitale dashurie ose anniversary page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap">
+<style>
+/* Concept: një natë me yje si letër dashurie. Hyrje me butonin "Hape", pastaj numërues live, letër, 214 yje (një për ditë), makina e patentës, 7 arsye dhe një zemër që nuk pushon së rrituri. */
+:root{
+  --bg:#130c26;
+  --bg2:#22123f;
+  --fg:#f8eefb;
+  --muted:#c9b7dc;
+  --rose:#ff8fab;
+  --gold:#ffd9a0;
+  --line:rgba(255,255,255,.15);
+  --card:rgba(255,255,255,.06);
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(900px 600px at 80% -10%,rgba(255,143,171,.16),transparent 60%),radial-gradient(800px 700px at 0% 110%,rgba(124,92,214,.22),transparent 60%);
+  background-attachment:fixed;
+  color:var(--fg);
+  font:17px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+  overflow-x:hidden;
+}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;min-width:0}
+h1,h2{font-family:var(--display);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);font-style:italic}
+em{color:var(--rose)}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.sec{padding-block:clamp(52px,9vw,96px)}
+.lead{color:var(--muted);margin:14px 0 0;max-width:52ch}
+
+/* gate */
+.gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;background-color:var(--bg);background-image:radial-gradient(700px 500px at 50% 40%,rgba(255,143,171,.22),transparent 65%);padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));transition:opacity .7s ease}
+.gate.out{opacity:0;pointer-events:none}
+.gate h1{font-size:clamp(3rem,14vw,6rem);font-style:italic}
+.gate p{color:var(--muted);margin:10px 0 28px}
+.gate .hrt{width:84px;height:84px;margin:0 auto 18px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.btn{font:700 1rem var(--body);background:var(--rose);color:#2a0f24;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.ctl:focus-visible,.bigheart:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+
+/* hero */
+.hero h1{font-size:clamp(2.7rem,12vw,5.6rem);font-style:italic}
+.hero .sub{font-size:1.15rem;margin:18px 0 0;color:var(--fg)}
+.count{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--line)}
+.count div{padding:16px 6px 4px 12px;border-left:1px solid var(--line);min-width:0}
+.count div:first-child{border-left:0;padding-left:0}
+.count b{display:block;font:500 clamp(1.5rem,7.4vw,2.8rem)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--gold)}
+.count span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.total{color:var(--muted);margin:16px 0 0;font-size:.95rem}
+
+/* letter */
+.letter{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,42px);margin-top:26px;cursor:pointer}
+.letter .body{display:flex;flex-direction:column;gap:1.05em;font:400 clamp(1.08rem,3.7vw,1.3rem)/1.7 var(--display)}
+.letter p{margin:0}
+.letter .r{visibility:hidden}
+.sig{margin:1.4em 0 0;font:italic 500 1.3rem var(--display);color:var(--rose);opacity:0;transition:opacity 1.2s ease}
+.sig.on{opacity:1}
+.hint{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+
+/* days */
+.days{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;align-items:center}
+.d{width:9px;height:9px;border-radius:50%;background:var(--gold);opacity:.7;animation:tw 3.4s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.d.today{width:17px;height:17px;background:var(--rose);opacity:1;box-shadow:0 0 18px 6px rgba(255,143,171,.55);animation:beat 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.cap{color:var(--muted);margin:22px 0 0}
+
+/* drive */
+.road{position:relative;height:124px;margin-top:26px;border-radius:18px;background:#1d1238;border:1px solid var(--line);overflow:hidden}
+.road::after{content:"";position:absolute;left:0;right:0;top:92px;height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 26px,transparent 26px 54px);opacity:.8}
+.road.driving::after{animation:lane .45s linear infinite}
+@keyframes lane{to{background-position:-54px 0}}
+.car{position:absolute;left:8px;top:34px;width:104px;height:52px;will-change:transform}
+.car svg{width:100%;height:100%;display:block}
+.meter{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:20px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold))}
+.mlabel{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:22px}
+.stamp{display:inline-block;border:2px solid var(--gold);color:var(--gold);border-radius:10px;padding:6px 16px;font:italic 600 1.15rem var(--display);transform:rotate(-3deg)}
+
+/* reasons */
+.reasons{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column}
+.reasons li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line);cursor:pointer}
+.reasons li:last-child{border-bottom:1px solid var(--line)}
+.reasons small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding-top:.5em}
+.reasons span{font:400 clamp(1.05rem,3.6vw,1.25rem)/1.55 var(--display)}
+
+/* heart */
+.fin{text-align:center}
+.bigheart{display:block;margin:30px auto 0;width:200px;height:200px;border:0;background:none;padding:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.bigheart svg{width:100%;height:100%;transform:scale(var(--s,1));transition:transform .12s ease-out;filter:drop-shadow(0 0 22px rgba(255,143,171,.55))}
+.pct{font:500 clamp(2.6rem,12vw,4.4rem)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--gold);margin:34px 0 0}
+.hmsg{color:var(--muted);margin:10px 0 0;min-height:1.7em}
+.end{font:italic 500 clamp(1.4rem,5vw,2rem)/1.3 var(--display);margin:56px auto 0;max-width:22em;text-wrap:balance}
+.end small{display:block;font:400 1rem var(--body);color:var(--rose);margin-top:14px;font-style:normal}
+footer{height:max(60px,calc(env(safe-area-inset-bottom,0px) + 60px))}
+
+/* controls */
+.controls{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:10px}
+.ctl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(19,12,38,.78);color:var(--fg);font:500 .85rem var(--body);cursor:pointer;backdrop-filter:blur(8px)}
+.ctl svg{width:22px;height:22px;flex:none}
+.ctl .slash{display:none}
+.ctl.muted .slash{display:block}
+.ctl input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media (max-width:420px){.ctl .lbl{display:none}.ctl{padding:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<!-- =====================================================
+     🎵 KËTU VENDOS MUZIKËN TËNDE 🎵
+     1. Vendose këngën në të njëjtën dosje (folder) me këtë faqe.
+     2. Quaje kenga.mp3
+        (ose ndrysho emrin te src="kenga.mp3" këtu poshtë).
+     ===================================================== -->
+<audio id="kenga" src="kenga.mp3" loop preload="auto"></audio>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<section class="gate" id="gate">
+  <div>
+    <svg class="hrt" viewBox="0 0 32 29" aria-hidden="true"><path fill="#ff8fab" d="M16 28.5C6 21 1 15.6 1 9.6 1 5 4.5 1.5 8.9 1.5c2.9 0 5.4 1.5 7.1 4 1.7-2.5 4.2-4 7.1-4C27.5 1.5 31 5 31 9.6c0 6-5 11.4-15 18.9z"/></svg>
+    <h1>for you e vogla ime kisii</h1>
+    <p> Është vetëm për ty kisushe .</p>
+    <button class="btn" id="open" type="button">Hape surprizën</button>
+  </div>
+</section>
+
+<main id="main" hidden>
+  <div class="wrap">
+
+    <section class="sec hero">
+      <p class="eyebrow">11 maj → 11 dhjetor 2026</p>
+      <h1>Shtatë muaj <em>me ty</em></h1>
+      <p class="sub">Gëzuar muajin tonë, zemra ime.</p>
+      <div class="count" aria-label="Sa kohë jemi bashkë">
+        <div><b id="c-m">0</b><span>muaj</span></div>
+        <div><b id="c-d">0</b><span>ditë</span></div>
+        <div><b id="c-h">00</b><span>orë</span></div>
+        <div><b id="c-mi">00</b><span>minuta</span></div>
+        <div><b id="c-s">00</b><span>sekonda</span></div>
+      </div>
+      <p class="total" id="total"></p>
+    </section>
+
+    <section class="sec">
+      <p class="eyebrow">Nje letër për tyyy</p>
+      <h2>from my heart </h2>
+      <div class="letter" id="letter" title="Prek për ta lexuar të gjithën menjëherë">
+        <div class="body" id="letterBody"></div>
+        <p class="sig" id="sig">Me gjithë zemër, celi yt i zemres</p>
+      </div>
+      <p class="hint">Prek letrën për ta lexuar të plotë menjëherë.</p>
+    </section>
+
+    <section class="sec">
+      <p class="eyebrow">Çdo ditë ka një yll</p>
+      <h2>Secila pikë është një ditë me ty</h2>
+      <div class="days" id="days" aria-label="Një pikë për çdo ditë bashkë"></div>
+      <p class="cap" id="cap"></p>
+    </section>
+
+    <section class="sec">
+      <p class="eyebrow">Për patentën</p>
+      <h2>Kësaj radhe nuk doli. Radhën tjetër del.</h2>
+      <p class="lead">Mos u mërzit. Një provim nuk të përcakton ty. Ke të gjithë kohën dhe unë jam në ulësen pranë, gati të të jap zemër.</p>
+      <div class="road" id="road">
+        <div class="car" id="car">
+          <svg viewBox="0 0 104 52" aria-label="Makinë">
+            <path d="M6 36c0-6 3-9 9-10l12-12c2-2 4-3 7-3h22c4 0 6 1 9 4l10 11c9 1 14 3 14 10v4c0 2-1 3-3 3H9c-2 0-3-1-3-3z" fill="#ff8fab"/>
+            <path d="M30 17l-9 9h22V14h-8c-2 0-4 1-5 3zm18-3v12h26l-8-9c-2-2-3-3-6-3z" fill="#2a1450" opacity=".85"/>
+            <circle cx="28" cy="41" r="8" fill="#1a0d33"/><circle cx="28" cy="41" r="3.2" fill="#ffd9a0"/>
+            <circle cx="80" cy="41" r="8" fill="#1a0d33"/><circle cx="80" cy="41" r="3.2" fill="#ffd9a0"/>
+            <rect x="93" y="31" width="6" height="4" rx="2" fill="#ffd9a0"/>
+          </svg>
+        </div>
+      </div>
+      <div class="mlabel"><span>Gatishmëria për provimin e radhës</span><span id="mp">0%</span></div>
+      <div class="meter"><i id="bar"></i></div>
+      <div class="row">
+        <button class="btn" id="go" type="button">Ndez motorrrin</button>
+        <span class="stamp" id="stamp" hidden>Radhën tjetër: kaluar normal</span>
+      </div>
+    </section>
+
+    <section class="sec">
+      <p class="eyebrow">Shtatë muaj, shtatë arsye pra</p>
+      <h2>Pse të dua</h2>
+      <ol class="reasons" id="reasons"></ol>
+    </section>
+
+    <section class="sec fin">
+      <p class="eyebrow">Dashuria jonë</p>
+      <h2>Vetëm po rritet</h2>
+      <p class="lead" style="margin-inline:auto">Mbaje shtypur zemrën dhe shiko sa shumë të dua.</p>
+      <button class="bigheart" id="hb" type="button" aria-label="Mbaje shtypur zemrën që të rritet">
+        <svg viewBox="0 0 32 29" aria-hidden="true"><path fill="#ff8fab" d="M16 28.5C6 21 1 15.6 1 9.6 1 5 4.5 1.5 8.9 1.5c2.9 0 5.4 1.5 7.1 4 1.7-2.5 4.2-4 7.1-4C27.5 1.5 31 5 31 9.6c0 6-5 11.4-15 18.9z"/></svg>
+      </button>
+      <p class="pct" id="pct" aria-live="off">100%</p>
+      <p class="hmsg" id="hmsg">Mbaje shtypur</p>
+      <p class="end">Të dua sot më shumë se dje, dhe nesër më shumë se sot.<small>Gëzuar 7 muajin tonë spec </small></p>
+    </section>
+
+    <footer></footer>
+  </div>
+</main>
+
+<div class="controls" id="ctrl" hidden>
+  <label class="ctl" title="Vendos këngën tënde nga telefoni">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    
+    <input type="file" id="song" accept="audio/*">
+  </label>
+  <button class="ctl" id="snd" type="button" aria-label="Zë ndezur ose fikur" title="Muzika">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="slash" d="M3 3l18 18"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+
+  /* ---------- sky: stars + hearts ---------- */
+  var cv=$('#sky'),cx=cv.getContext('2d'),W=0,H=0,stars=[],hearts=[];
+  function size(){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+    cx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.max(60,Math.min(170,Math.round(W*H/9000)));
+    stars=[];
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,ph:Math.random()*6.28,sp:.6+Math.random()*1.6});
+    if(reduced)draw(0);
+  }
+  function heartPath(c,x,y,s){
+    c.beginPath();
+    c.moveTo(x,y+s*.3);
+    c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);
+    c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);
+    c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);
+    c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);
+    c.fill();
+  }
+  window.spawnHeart=function(x,y,big){
+    if(reduced||hearts.length>70)return;
+    hearts.push({x:x,y:y,s:(big?26:10)+Math.random()*(big?18:14),vy:.5+Math.random()*1.1,ph:Math.random()*6.28,a:.85,gold:Math.random()<.25});
+  };
+  var last=0,ambient=0;
+  function draw(t){
+    cx.clearRect(0,0,W,H);
+    var i,s,h;
+    cx.fillStyle='#fff';
+    for(i=0;i<stars.length;i++){
+      s=stars[i];
+      cx.globalAlpha=reduced?.6:.25+.7*(.5+.5*Math.sin(t/1000*s.sp+s.ph));
+      cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+    }
+    for(i=hearts.length-1;i>=0;i--){
+      h=hearts[i];
+      h.y-=h.vy;h.x+=Math.sin(h.y/38+h.ph)*.45;h.a-=.0032;
+      if(h.a<=0||h.y<-40){hearts.splice(i,1);continue}
+      cx.globalAlpha=Math.min(.8,h.a);
+      cx.fillStyle=h.gold?'#ffd9a0':'#ff8fab';
+      heartPath(cx,h.x,h.y,h.s);
+    }
+    cx.globalAlpha=1;
+  }
+  function loop(t){
+    if(t-ambient>750){ambient=t;spawnHeart(Math.random()*W,H+10)}
+    draw(t);
+    requestAnimationFrame(loop);
+  }
+  size();
+  window.addEventListener('resize',size);
+  if(!reduced)requestAnimationFrame(loop);
+
+  /* ---------- music: original soft arpeggio, or the person's own song ---------- */
+  var Music=(function(){
+    var ac,master,tid,next=0,step=0,on=false,custom=null;
+    var chords=[
+      {r:110,n:[220,261.63,329.63,440]},
+      {r:87.31,n:[174.61,220,261.63,349.23]},
+      {r:130.81,n:[261.63,329.63,392,523.25]},
+      {r:98,n:[196,246.94,293.66,392]}
+    ];
+    var patt=[0,1,2,3,2,1,2,1],dt=.46;
+    function init(){
+      if(ac)return;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      ac=new AC();
+      master=ac.createGain();master.gain.value=.55;
+      var d=ac.createDelay(1);d.delayTime.value=.42;
+      var fb=ac.createGain();fb.gain.value=.38;
+      var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
+      master.connect(ac.destination);master.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(ac.destination);
+    }
+    function tone(f,t,dur,type,vol,att){
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type=type;o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.linearRampToValueAtTime(vol,t+att);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+    }
+    function sched(){
+      while(next<ac.currentTime+.4){
+        var bar=Math.floor(step/8),c=chords[bar%4],i=step%8;
+        if(i===0){
+          tone(c.r,next,dt*8,'sine',.17,.2);
+          tone(c.n[1],next,dt*8,'triangle',.045,.6);
+          tone(c.n[2],next,dt*8,'triangle',.04,.6);
+        }
+        tone(c.n[patt[i]],next,dt*2.4,'triangle',.1,.012);
+        var alt=Math.floor(bar/4)%2;
+        if(i===0||i===3||(alt&&i===6)){
+          tone(c.n[(i===0?2:i===3?3:1)]*2,next,dt*3.2,'sine',.055,.01);
+        }
+        next+=dt;step++;
+      }
+    }
+    function synth(){
+      init();if(!ac)return;
+      ac.resume();next=ac.currentTime+.12;
+      if(!tid)tid=setInterval(sched,100);
+      on=true;
+    }
+    return{
+      start:function(){
+        /* luan kenga.mp3; nëse nuk gjendet, luan melodia e faqes */
+        var el=document.getElementById('kenga');
+        if(el&&!el.error){
+          custom=el;on=true;
+          el.play().catch(function(e){
+            /* shfletuesi e bllokoi nisjen vetë: nis me prekjen e parë */
+            if(e.name==='NotAllowedError'){on=false;return}
+            if(custom===el){custom=null;synth()}
+          });
+        }else synth();
+      },
+      toggle:function(){
+        if(custom){
+          if(custom.paused){custom.play();on=true}else{custom.pause();on=false}
+          return on;
+        }
+        if(!ac){this.start();return true}
+        if(on){ac.suspend();on=false}else{ac.resume();on=true}
+        return on;
+      },
+      useFile:function(file){
+        if(custom){custom.pause();URL.revokeObjectURL(custom.src)}
+        custom=new Audio(URL.createObjectURL(file));
+        custom.loop=true;
+        if(ac&&on)ac.suspend();
+        custom.play();on=true;
+      },
+      isOn:function(){return on}
+    };
+  })();
+
+  var snd=$('#snd');
+  snd.addEventListener('click',function(){
+    var o=Music.toggle();
+    snd.classList.toggle('muted',!o);
+  });
+  $('#song').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];
+    if(f){Music.useFile(f);snd.classList.remove('muted')}
+  });
+
+  /* ---------- time together ---------- */
+  var START=new Date(2026,4,11,0,0,0);
+  function addMonths(d,m){var x=new Date(d);x.setMonth(x.getMonth()+m);return x}
+  function parts(now){
+    var m=(now.getFullYear()-START.getFullYear())*12+now.getMonth()-START.getMonth();
+    if(addMonths(START,m)>now)m--;
+    if(m<0)m=0;
+    var ms=Math.max(0,now-addMonths(START,m));
+    var d=Math.floor(ms/864e5);ms-=d*864e5;
+    var h=Math.floor(ms/36e5);ms-=h*36e5;
+    var mi=Math.floor(ms/6e4);ms-=mi*6e4;
+    var s=Math.floor(ms/1000);
+    return{m:m,d:d,h:h,mi:mi,s:s,total:Math.max(0,Math.floor((now-START)/864e5))};
+  }
+  var two=function(n){return n<10?'0'+n:''+n};
+  function tick(){
+    var p=parts(new Date());
+    $('#c-m').textContent=p.m;$('#c-d').textContent=p.d;
+    $('#c-h').textContent=two(p.h);$('#c-mi').textContent=two(p.mi);$('#c-s').textContent=two(p.s);
+    $('#total').textContent='Gjithsej '+p.total+' ditë bashkë, dhe po numërojmë.';
+  }
+  tick();setInterval(tick,1000);
+
+  /* ---------- one dot per day ---------- */
+  (function(){
+    var n=Math.min(400,Math.max(1,parts(new Date()).total)),box=$('#days'),f=document.createDocumentFragment();
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');
+      s.className='d'+(i===n-1?' today':'');
+      s.style.setProperty('--dl',(Math.random()*3.4).toFixed(2)+'s');
+      f.appendChild(s);
+    }
+    box.appendChild(f);
+    $('#cap').textContent=n+' ditë, '+n+' pika. Ajo e kuqe është sot. Nesër do t'+'’'+'i shtohet edhe një.';
+  })();
+
+  /* ---------- reasons ---------- */
+  (function(){
+    var R=[
+      'buzqeshja jote ma ndreq ditën edhe kur gjithçka tjetër shkon keq ato mesazhet  e tua strxat .',
+      'Me ty kur jemi ne qetsi nuk është e çuditshme. Është rehati e shpirtit.',
+      'Më ban të dua të jem një njeri më i mirë.',
+      'Më degjon  edhe kur nuk i them të gjitha.',
+      'Çdo plan i vogël me ty bëhet kujtim i bukur edhe cdo takim pa plan esht akoma me i bukur .',
+      'Je vendi ku ndihem në shtëpi ku ndjei ngrohtesi .',
+      'Sepse je ti, thjesht ti, dhe kjo më mjafton dhe do te t du pergjithmon.'
+    ],ol=$('#reasons');
+    R.forEach(function(t,i){
+      var li=document.createElement('li');
+      li.innerHTML='<small>Muaji '+(i+1)+'</small><span></span>';
+      li.lastChild.textContent=t;
+      li.addEventListener('click',function(e){for(var k=0;k<5;k++)spawnHeart(e.clientX+(Math.random()*40-20),e.clientY,true)});
+      ol.appendChild(li);
+    });
+  })();
+
+  /* ---------- letter typewriter ---------- */
+  var LETTER=[
+    'Zemra ime,',
+    'Sot mbushim shtatë muaj bashkë. Nga 11 maji deri në këtë natë, çdo ditë me ty ka qenë një arsye më shumë për të buzëqeshur.',
+    'Dua të të them diçka të vërtetë: dashuria jonë nuk po qëndron në vend. Po rritet shuuum madje . Çdo ditë pak më shumë, pak më e fortë, pak ma  e jona. e di qe grindemi ndonjehere por kjo nuk e definon dashurin tone gjithmon kur mendoj per dashurin tone e mendoj si ne perralla dhe ta premtoj se ti gjithmon do jesh princesha dhe une do jem princi qe do luftoj gjithmon per ty ',
+    'Dhe për patentën, mos u mërzit. Kësaj radhe nuk doli, por radhën tjetër do ta marrësh, dhe unë do të jem aty të të jap zemër, madje edhe të të them “ngadalë, ngadalë se na plase ne kanal ” nga sendilja mbrapa me 1 kokore mbrojtse dhe parymorte dhe 3 rripa sigurimi.',
+    'Të dua sot, nesër dhe çdo ditë pas tyre. Gëzuuuar muajin tonë te 7 teee yeeeeyyy.'
+  ];
+  var lb=$('#letterBody'),sig=$('#sig'),typed=false,skip=false;
+  LETTER.forEach(function(t){
+    var p=document.createElement('p'),a=document.createElement('span'),b=document.createElement('span');
+    a.className='t';b.className='r';b.textContent=t;p.appendChild(a);p.appendChild(b);lb.appendChild(p);
+  });
+  function finishLetter(){
+    var ps=lb.children;
+    for(var i=0;i<ps.length;i++){ps[i].firstChild.textContent=LETTER[i];ps[i].lastChild.textContent=''}
+    sig.classList.add('on');
+  }
+  async function typeLetter(){
+    if(typed)return;typed=true;
+    if(reduced){finishLetter();return}
+    var ps=lb.children;
+    for(var i=0;i<ps.length;i++){
+      var full=LETTER[i];
+      for(var k=1;k<=full.length;k++){
+        if(skip){finishLetter();return}
+        ps[i].firstChild.textContent=full.slice(0,k);
+        ps[i].lastChild.textContent=full.slice(k);
+        await sleep(k%2?26:18);
+      }
+      await sleep(380);
+    }
+    sig.classList.add('on');
+  }
+  $('#letter').addEventListener('click',function(){skip=true;if(!typed){typed=true}finishLetter()});
+
+  /* ---------- the drive ---------- */
+  var car=$('#car'),road=$('#road'),go=$('#go'),bar=$('#bar'),stamp=$('#stamp'),mp=$('#mp'),driving=false;
+  go.addEventListener('click',function(){
+    if(driving)return;
+    driving=true;stamp.hidden=true;
+    var dur=reduced?0:4.2,dist=Math.max(0,road.clientWidth-car.offsetWidth-16);
+    car.style.transition='none';car.style.transform='translateX(0)';
+    bar.style.transition='none';bar.style.width='0';mp.textContent='0%';
+    void car.offsetWidth;
+    car.style.transition='transform '+dur+'s cubic-bezier(.45,.05,.4,1)';
+    car.style.transform='translateX('+dist+'px)';
+    bar.style.transition='width '+dur+'s linear';bar.style.width='100%';
+    road.classList.add('driving');
+    var t0=Date.now(),iv=setInterval(function(){
+      var r=car.getBoundingClientRect();spawnHeart(r.left+10,r.top+12);
+      mp.textContent=Math.min(100,Math.round((Date.now()-t0)/(dur*10)))+'%';
+    },160);
+    setTimeout(function(){
+      clearInterval(iv);mp.textContent='100%';
+      road.classList.remove('driving');stamp.hidden=false;driving=false;go.textContent='Edhe një herë';
+    },dur*1000+100);
+  });
+
+  /* ---------- the growing heart ---------- */
+  var hb=$('#hb'),pctEl=$('#pct'),hmsg=$('#hmsg'),pct=100,held=false;
+  function msgFor(p){
+    if(p>=1e6)return 'Kshtu ndihem për ty.';
+    if(p>=1e4)return 'Nuk ka më shifra për këtë.';
+    if(p>=1e3)return 'Nuk ka kufijjjj.';
+    if(p>=300)return 'Ende po rritet...';
+    if(p>=150)return 'Më shumë se 100%? Po.';
+    return 'Mbaje shtypur';
+  }
+  function renderHeart(){
+    pctEl.textContent=pct>=1e6?'∞':Math.round(pct).toLocaleString('de-DE')+'%';
+    hmsg.textContent=msgFor(pct);
+    hb.style.setProperty('--s',(1+Math.min(.5,Math.log10(pct/100)*.1)).toFixed(3));
+  }
+  function grow(){
+    if(!held)return;
+    pct=Math.min(1e6,pct*1.012);renderHeart();
+    if(Math.random()<.4){var r=hb.getBoundingClientRect();spawnHeart(r.left+r.width*(.25+Math.random()*.5),r.top+r.height*.25,true)}
+    requestAnimationFrame(grow);
+  }
+  function press(){if(held)return;held=true;requestAnimationFrame(grow)}
+  function release(){held=false}
+  hb.addEventListener('pointerdown',function(e){e.preventDefault();press()});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){hb.addEventListener(ev,release)});
+  hb.addEventListener('contextmenu',function(e){e.preventDefault()});
+  hb.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press()}});
+  hb.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')release()});
+  hb.addEventListener('blur',release);
+  renderHeart();
+
+  /* ---------- muzika nis vetë ---------- */
+  Music.start();
+  $('#gate').addEventListener('click',function(){Music.start()});
+
+  /* ---------- open ---------- */
+  $('#open').addEventListener('click',function(){
+    $('#gate').classList.add('out');
+    $('#main').hidden=false;$('#ctrl').hidden=false;
+    Music.start();
+    window.scrollTo(0,0);
+    setTimeout(function(){$('#gate').hidden=true},750);
+    for(var i=0;i<14;i++)spawnHeart(Math.random()*W,H*(.5+Math.random()*.5),true);
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        if(es[0].isIntersecting){io.disconnect();typeLetter()}
+      },{threshold:.35});
+      io.observe($('#letter'));
+    }else{typeLetter()}
+  });
+})();
+</script>
+
+</body></html>
